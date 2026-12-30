@@ -10,11 +10,12 @@ Privacy: no CV, no private answers, no personal contact details on this public s
 
 ## Structure
 
-- `index.html`: the whole site, organized in named sections. Styles first, page markup, embedded catalog fallback, app logic, sync logic, then the motion background module at the end.
+- `index.html`: the whole site, organized in named sections. Styles first, page markup, embedded catalog fallback, app logic, sync logic, then the video background module at the end.
 - `data/catalog.json`: canonical public catalog, 46 fellowships, public fields only. The site loads this on every visit.
 - `catalog.json`: mirror of the public catalog.
+- `assets/`: campus background video and poster.
 - `SYNC.md`: how Muse and GitHub sync both ways.
 
 ## Background
 
-Live interactive motion: flowing ribbon waves on a canvas, pointer and touch bend the ribbons. No shape or circle blob backgrounds. Content cards stay solid white and readable. Reduced motion gets a still frame.
+Slow muted campus video loop (`assets/campus-bg.mp4`, poster `assets/campus-poster.jpg`), like the BuddyRide website, with a pause and play button. No colour patterns, no shape or circle blob backgrounds, no overdone motion. Content cards stay solid white and readable over a light wash. Reduced motion shows the poster still.
