@@ -1,11 +1,9 @@
-# RaphFellow
+# RaphFellow site
 
-Shareable website: https://raphaid.github.io/raphfellow-site/
+Shareable site: https://raphaid.github.io/raphfellow-site/
 
-Small open fellowships, easy to apply, not entrepreneurship heavy. Nonprofit and travelling fellowships first. No PhD scholarships.
+Small open fellowships for Raphael Aidoo and BuddyRide. Easy to apply, nonprofit and travelling fellowships first, no PhD scholarships, eligibility checked before adding.
 
-Browse, search, filter, use the pipeline, edit answers and documents in your browser, export and import JSON. Edits save in that browser only.
+Sync: data/catalog.json is the canonical public catalog. Muse RaphFellow updates reflect here after the daily sync. Site edits are pending sync until the sync pack is exported to Muse or committed to the private repo. See SYNC.md.
 
-Privacy: no CV, no private answers, no personal contact details on this public site. CV stays private in RaphFellow in Muse. Live Muse chat and submission approval stay in Muse.
-
-Private repo: https://github.com/RaphAid/raphfellow
+Privacy: no CV, no private answers, no personal contact details on this public site. CV stays private in Muse.
