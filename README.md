@@ -4,6 +4,6 @@ Shareable site: https://raphaid.github.io/raphfellow-site/
 
 Small open fellowships for Raphael Aidoo and BuddyRide. Easy to apply, nonprofit and travelling fellowships first, no PhD scholarships, eligibility checked before adding.
 
-Sync: data/catalog.json is the canonical public catalog. Muse RaphFellow updates reflect here after the daily sync. Site edits are pending sync until the sync pack is exported to Muse or committed to the private repo. See SYNC.md.
+Sync, no export or import needed: work in Muse RaphFellow and this site updates automatically about every 15 minutes. Work here and tap Save to Muse once, Muse reflects it within about 15 minutes. One-time token setup is in the site Save to Muse panel and SYNC.md. Export and import are advanced backup only.
 
-Privacy: no CV, no private answers, no personal contact details on this public site. CV stays private in Muse.
+Privacy: no CV, no private answers, no personal contact details on this public site. CV stays private in Muse. The token is stored only in Raphael browser and never committed.
