@@ -64,18 +64,23 @@ textarea.pill{min-height:120px;resize:vertical}
 <div class="stats" id="stats"></div>
 <div class="actions" style="margin-top:20px"><button class="btn green" onclick="filterGo('easy')">Easy apply</button><button class="btn ghost" onclick="filterGo('nonprofit')">Nonprofit</button><button class="btn ghost" onclick="filterGo('travel')">Travel</button></div></div>
 <h2>Next deadlines</h2><p class="lead">Soonest open deadlines from the checked catalog.</p><div class="grid" id="next"></div>
-<h2>How this site works</h2><div class="panel"><p><b>Work here without Muse:</b> browse, search, filter, move pipeline stages, edit answers and documents. Edits save in this browser. Export JSON to keep or share your work, import it on another device.</p>
-<p><b>Live Muse chat</b> stays in the Muse app, where Muse can draft from your CV and prepare submission packs. Privacy: this shareable page holds no CV, no private answers and no personal contact details. Your CV stays private in RaphFellow in Muse, for your use only.</p>
-<div class="actions"><button class="btn" onclick="exportJSON()">Export my work</button><label class="btn ghost">Import JSON<input type="file" accept=".json" hidden onchange="importJSON(this)"></label><button class="btn ghost" onclick="window.print()">Print</button></div></div>
-<h2>Sync with Muse</h2><div class="panel" id="syncpanel"><p><b>Last catalog sync:</b> <span id="lastsync">loading</span></p>
-<p>Edits in Muse RaphFellow reflect here after the daily sync, or a manual sync run. Edits here are marked <b>pending sync</b> until you export the sync pack and give it to Muse, or commit it to the private repo. This is not instant sync, and nothing private is synced to this public site. Your CV stays private in Muse.</p>
-<p><b>Pending local edits:</b> <span id="pending">0</span></p>
-<div class="actions"><button class="btn" onclick="exportSyncPack()">Export sync pack</button><button class="btn ghost" onclick="copySyncPack()">Copy sync pack</button><label class="btn ghost">Import JSON<input type="file" accept=".json" hidden onchange="importJSON(this)"></label></div>
+<h2>How this site works</h2><div class="panel"><p><b>Work in Muse, this site updates automatically</b> about every 15 minutes. <b>Work here, tap Save to Muse once</b> and it syncs back within about 15 minutes. No export or import needed.</p>
+<p><b>Live Muse chat</b> stays in the Muse app, where Muse can draft from your CV and prepare submission packs. Privacy: this shareable page holds no CV, no private answers and no personal contact details. Your CV stays private in RaphFellow in Muse, for your use only. Answers, documents and profile edits here stay in this browser and are never sent to GitHub.</p></div>
+<h2>Save to Muse</h2><div class="panel" id="syncpanel"><p><b>Last catalog sync:</b> <span id="lastsync">loading</span> · <b>Pending stage edits:</b> <span id="pending">0</span></p>
+<p id="syncstatus" role="status">Visitors can browse and edit locally. Save to Muse is for Raphael only, with a one-time GitHub token below.</p>
+<div class="actions"><button class="btn green" id="saveclaude" onclick="saveToClaude()">Save to Muse</button>
+<label class="btn ghost"><input type="checkbox" id="autosave" onchange="setAutosave(this.checked)"> Auto-save</label></div>
+<details><summary><b>One-time setup for Raphael</b></summary>
+<p>Create a fine-grained GitHub token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>. Resource owner: RaphAid. Repository access: Only select repositories, choose <b>raphfellow-site</b> only. Permissions: Repository permissions, Contents: Read and write. Nothing else. Paste it here once. It is stored only in this browser, sent only to api.github.com, and never committed.</p>
+<div class="field"><label>GitHub token, this browser only</label><input class="pill" id="ghtoken" type="password" autocomplete="off" placeholder="github_pat_..."></div>
+<div class="actions"><button class="btn small" onclick="saveToken()">Save token in this browser</button><button class="btn ghost small" onclick="clearToken()">Clear token</button></div></details>
+<details><summary>Advanced backup</summary><p>Export and import are only a backup now. Normal work needs neither.</p>
+<div class="actions"><button class="btn ghost small" onclick="exportJSON()">Export backup</button><label class="btn ghost small">Import backup<input type="file" accept=".json" hidden onchange="importJSON(this)"></label><button class="btn ghost small" onclick="window.print()">Print</button></div></details>
 <p class="org">Open private RaphFellow in Muse for live chat, CV drafting and submission approval.</p></div>
 </section>
 <section class="view" id="v-fellowships"><h2>Fellowships</h2><p class="lead" id="count"></p><div class="chips" id="chips"></div><div class="grid" id="cards"></div>
 <h2>Not pursuing</h2><p class="lead">PhD scholarships and entrepreneurship heavy programs, kept for reference.</p><div class="grid" id="skipped"></div></section>
-<section class="view" id="v-pipeline"><h2>Pipeline</h2><p class="lead">Tap a card to open it and change stage. Stages save in this browser.</p><div class="board" id="board"></div></section>
+<section class="view" id="v-pipeline"><h2>Pipeline</h2><p class="lead">Tap a card to open it and change stage. Tap Save to Muse on Home to sync stage changes back, or turn on Auto-save.</p><div class="board" id="board"></div></section>
 <section class="view" id="v-workspace"><div class="formcard"><h2>Application Workspace</h2><p class="grey">Answer once, reuse everywhere. Let Muse answer gives a best draft from public verified facts. Edit it, then save.</p>
 <div id="questions"></div>
 <h2>Documents</h2><div class="field"><label>Document title</label><input class="pill" id="doctitle" placeholder="Changemakers short answers"></div>
@@ -84,8 +89,8 @@ textarea.pill{min-height:120px;resize:vertical}
 <div id="docs"></div></div></section>
 <section class="view" id="v-chat"><div class="formcard"><h2>Ask Muse</h2><p class="grey">Live Muse chat lives in the Muse app, with your CV, saved answers and submission approval. Copy a prompt below and paste it there, or use the guidance here.</p>
 <div id="prompts"></div><div class="note">This public site does not fake a live Muse. Nothing here submits an application.</div></div></section>
-<section class="view" id="v-profile"><div class="formcard"><h2>Profile</h2><p class="grey">Public facts prefilled. Edit anything, it saves only in this browser.</p><div id="profile"></div>
-<div class="actions"><button class="btn" onclick="saveProfile()">Save profile</button><button class="btn ghost" onclick="exportJSON()">Export my work</button></div></div></section>
+<section class="view" id="v-profile"><div class="formcard"><h2>Profile</h2><p class="grey">Public facts prefilled. Edit anything, it saves only in this browser and is never sent to GitHub.</p><div id="profile"></div>
+<div class="actions"><button class="btn" onclick="saveProfile()">Save profile</button></div></div></section>
 </main></div>
 <nav class="bottom" id="bottom"></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
@@ -1199,8 +1204,8 @@ const EMBEDDED_CATALOG=[
 ];
 const $=s=>document.querySelector(s);
 let state=JSON.parse(localStorage.getItem('raphfellow')||'{}');
-state.status=state.status||{};state.notes=state.notes||{};state.answers=state.answers||{};state.docs=state.docs||[];state.profile=state.profile||{};state.pendingSync=state.pendingSync||0;let CATALOG=EMBEDDED_CATALOG;let lastSync='embedded catalog';
-const save=(pending=true)=>{if(pending)state.pendingSync=(state.pendingSync||0)+1;localStorage.setItem('raphfellow',JSON.stringify(state));let p=document.querySelector('#pending');if(p)p.textContent=state.pendingSync||0};
+state.status=state.status||{};state.notes=state.notes||{};state.answers=state.answers||{};state.docs=state.docs||[];state.profile=state.profile||{};state.pendingSync=state.pendingSync||0;state.catalogEdits=state.catalogEdits||{};let CATALOG=EMBEDDED_CATALOG;let lastSync='embedded catalog';
+const save=(pending=true)=>{if(pending)state.pendingSync=(state.pendingSync||0)+1;localStorage.setItem('raphfellow',JSON.stringify(state));let p=document.querySelector('#pending');if(p)p.textContent=state.pendingSync||0;if(pending)queueAutosave()};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const statusOf=f=>state.status[f.id]||f.status;
 const tags=f=>(f.tags||'').split(',').filter(Boolean);
@@ -1243,11 +1248,11 @@ $('#sheet').innerHTML=`<div class="badges">${badge(f)}</div><h2 style="margin-to
 <p><b>Eligibility:</b> ${esc(f.eligibility)}</p>${f.eligibilityQuestion?`<div class="note"><b>Check:</b> ${esc(f.eligibilityQuestion)}</div>`:''}
 <p><b>Components:</b> ${esc(f.components||'')}</p><p><b>Why fit:</b> ${esc(f.whyFit||'')}</p>${f.screenNote?`<p><b>Note:</b> ${esc(f.screenNote)}</p>`:''}
 <div class="field"><label>Pipeline stage</label><select class="pill" id="st">${['discovered','shortlisted','preparing','submitted','interview','won','declined','skipped'].map(s=>`<option ${statusOf(f)===s?'selected':''}>${s}</option>`).join('')}</select></div>
-<div class="field"><label>My notes, saved in this browser</label><textarea class="pill" id="nt">${esc(state.notes[id]||'')}</textarea></div>
+<div class="field"><label>My notes, private, this browser only, never sent to GitHub</label><textarea class="pill" id="nt">${esc(state.notes[id]||'')}</textarea></div>
 <div class="actions"><button class="btn" onclick="saveF(${id})">Save</button><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Official page</a><button class="btn ghost" onclick="closeModal()">Close</button></div>`;
 $('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
-function saveF(id){state.status[id]=$('#st').value;state.notes[id]=$('#nt').value;save();render();closeModal();toast('Saved in this browser')}
+function saveF(id){let f=CATALOG.find(x=>x.id===id);state.status[id]=$('#st').value;state.notes[id]=$('#nt').value;state.catalogEdits[id]={name:f.name,url:f.url,status:$('#st').value,updatedAt:new Date().toISOString()};save();render();closeModal();toast(localStorage.getItem('raphfellow_gh_token')?'Saved. Syncing to Muse soon.':'Saved here. Add your token once, then Save to Muse.')}
 const QS=[
 ['story','One arrival story that shows why BuddyRide matters','BuddyRide gives free airport rides and settlement guidance to international students coming to Canada and the USA. In Winter 2027 we aim for 100+ free airport pickups across Montreal, Guelph, Toronto and Winnipeg, with 30 volunteers ready to welcome students. EDIT: add one real arrival, the student first name only with permission, city, and what changed because a buddy was waiting.'],
 ['impact','Impact numbers you are sure of','52 rides completed combined, 22 in the current sheet plus 30 historical rides. 60+ ride requests received. 30 volunteers. Winter 2027 goal: 100+ free airport pickups from 10 Dec 2026 to 31 Jan 2027.'],
@@ -1275,7 +1280,40 @@ function importJSON(input){let f=input.files[0];if(!f)return;f.text().then(t=>{s
 function syncPack(){return {type:'raphfellow-sync-pack',exportedAt:new Date().toISOString(),privacy:'Private sync pack for Muse. Do not commit to the public repo. No CV included.',status:state.status,notes:state.notes,answers:state.answers,docs:state.docs,profile:state.profile}}
 function exportSyncPack(){let b=new Blob([JSON.stringify(syncPack(),null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='raphfellow-sync-pack.json';a.click();state.pendingSync=0;save(false);toast('Sync pack exported. Give it to Muse to reflect there.')}
 function copySyncPack(){navigator.clipboard.writeText(JSON.stringify(syncPack(),null,2));toast('Sync pack copied for Muse')}
-async function loadCatalog(){try{let r=await fetch('data/catalog.json',{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();CATALOG=d.fellowships||d;lastSync=d.generatedAt||'catalog.json'}catch(e){CATALOG=EMBEDDED_CATALOG;lastSync='embedded fallback'}let el=document.querySelector('#lastsync');if(el)el.textContent=lastSync;let p=document.querySelector('#pending');if(p)p.textContent=state.pendingSync||0;render()}
+
+const GH_API='https://api.github.com/repos/RaphAid/raphfellow-site/contents/data/catalog.json';
+let autosaveTimer=null,saving=false;
+function syncMsg(m){let e=$('#syncstatus');if(e)e.textContent=m}
+function saveToken(){let t=$('#ghtoken').value.trim();if(!t)return toast('Paste the token first');localStorage.setItem('raphfellow_gh_token',t);$('#ghtoken').value='';syncMsg('Token saved in this browser only. Tap Save to Muse, or turn on Auto-save.');toast('Token saved in this browser')}
+function clearToken(){localStorage.removeItem('raphfellow_gh_token');localStorage.removeItem('raphfellow_autosave');let a=$('#autosave');if(a)a.checked=false;syncMsg('Token cleared from this browser.');toast('Token cleared')}
+function setAutosave(on){if(on&&!localStorage.getItem('raphfellow_gh_token')){$('#autosave').checked=false;syncMsg('Add your one-time GitHub token first, then Auto-save can work.');return}localStorage.setItem('raphfellow_autosave',on?'1':'');syncMsg(on?'Auto-save on. Stage edits save to GitHub and sync to Muse within about 15 minutes.':'Auto-save off. Tap Save to Muse when ready.');if(on)queueAutosave()}
+function queueAutosave(){if(localStorage.getItem('raphfellow_autosave')&&localStorage.getItem('raphfellow_gh_token')){clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>saveToClaude(true),2500)}}
+const keyOf=f=>String(f.name||'').toLowerCase().trim()+'|'+String(f.url||'').toLowerCase().trim();
+function mergeCatalog(remote,edits){
+  let byKey={};(remote.fellowships||[]).forEach(f=>byKey[keyOf(f)]=f);
+  Object.values(edits||{}).forEach(e=>{let f=byKey[keyOf(e)];if(f&&(!f.updatedAt||e.updatedAt>f.updatedAt)){f.status=e.status;f.updatedAt=e.updatedAt}});
+  return {generatedAt:new Date().toISOString(),source:'raphfellow-site Save to Muse',count:(remote.fellowships||[]).length,privacy:'Public fields only. No CV, no private answers, no personal contact details.',fellowships:remote.fellowships||[]};
+}
+function b64encodeUtf8(str){let bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+function b64decodeUtf8(b64){let bin=atob(String(b64).replace(/\n/g,''));let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+async function saveToClaude(auto=false){
+  let token=localStorage.getItem('raphfellow_gh_token');
+  if(!token){syncMsg('Save to Muse is for Raphael only. Add the one-time GitHub token in setup below. Visitors can still browse and edit locally.');return false}
+  if(saving)return false;saving=true;let btn=$('#saveclaude');if(btn)btn.disabled=true;syncMsg('Saving...');
+  try{
+    let headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    let r=await fetch(GH_API+'?ref=main',{headers,cache:'no-store'});
+    if(!r.ok)throw new Error('GitHub read failed '+r.status);
+    let cur=await r.json();let remote=JSON.parse(b64decodeUtf8(cur.content));
+    let merged=mergeCatalog(remote,state.catalogEdits);
+    let put=await fetch(GH_API,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'RaphFellow site save to Muse',content:b64encodeUtf8(JSON.stringify(merged,null,2)+'\n'),sha:cur.sha,branch:'main'})});
+    if(!put.ok)throw new Error('GitHub write failed '+put.status);
+    CATALOG=merged.fellowships;state.pendingSync=0;save(false);render();
+    syncMsg('Saved. Syncs to Muse within about 15 minutes.');toast('Saved. Syncs to Muse soon.');return true;
+  }catch(e){syncMsg('Could not save: '+e.message+'. Check the token has Contents read and write on raphfellow-site only.');return false}
+  finally{saving=false;if(btn)btn.disabled=false}
+}
+async function loadCatalog(){try{let r=await fetch('data/catalog.json',{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();CATALOG=d.fellowships||d;lastSync=d.generatedAt||'catalog.json'}catch(e){CATALOG=EMBEDDED_CATALOG;lastSync='embedded fallback'}CATALOG=mergeCatalog({fellowships:CATALOG},state.catalogEdits).fellowships;CATALOG.forEach(f=>{if(state.catalogEdits[f.id])state.status[f.id]=f.status});let el=document.querySelector('#lastsync');if(el)el.textContent=lastSync;let a=$('#autosave');if(a)a.checked=!!localStorage.getItem('raphfellow_autosave');if(localStorage.getItem('raphfellow_gh_token'))syncMsg('Ready. Tap Save to Muse after stage edits, or turn on Auto-save.');let p=document.querySelector('#pending');if(p)p.textContent=state.pendingSync||0;render()}
 function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 $('#q').addEventListener('input',()=>{go('fellowships');render()});
 renderDocs();go('home');loadCatalog();
