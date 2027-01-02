@@ -1,7 +1,7 @@
 {
   "generatedAt": "2027-01-02",
   "privacy": "Public job fields only. No CV, contact or private answers.",
-  "count": 13,
+  "count": 14,
   "jobs": [
     {
       "id": "csa-pm-agri",
@@ -18,7 +18,7 @@
       "category": "Agri-food standards and sustainability",
       "url": "https://csa.wd10.myworkdayjobs.com/en-US/csa/job/Ottawa/Project-Manager--Agriculture-and-Agri-Food--Chef-de-projet--Agriculture-et-agroalimentaire_R004966/apply?source=LinkedIn",
       "why": "Standards for agricultural data and automation, climate resilience, sustainable agriculture and agricultural safety. Committee facilitation, stakeholder consensus, proposals and technical writing match Bioresource Engineering research plus BuddyRide leadership.",
-      "check": "Confirm 5 years relevant experience and 3 to 5 years standards or project management, full-time Ottawa move against PhD timeline, work authorization, bilingual level (asset only), and closing date. Nothing submitted.",
+      "check": "Draft pack prepared 2 Jan 2027 for Raphael approval. Confirm 5 years relevant experience and 3 to 5 years standards or project management, PhD timing and Ottawa full-time, work authorization, bilingual level (asset), travel, closing date. Nothing submitted.",
       "initiative": "Personal",
       "owner": "Muse lead, Raphael approval"
     },
@@ -31,13 +31,32 @@
       "salary": "$74,419 to $93,023 CAD",
       "deadline": "3 Jan 2027",
       "deadlineSort": "2027-01-03",
-      "status": "shortlisted",
-      "fit": "Strong mission fit, urgent",
+      "status": "skipped",
+      "fit": "Skipped by Raphael 2 Jan 2027",
       "effort": "Moderate, cover letter and resume",
       "category": "Nonprofit agri-food partnerships",
       "url": "https://engagedhr.teamtailor.com/jobs/8891431-manager-agri-food-projects-and-partnerships",
       "why": "National agri-food partnerships, food acquisition, transformation and distribution. Nonprofit leadership and partnership building align with BuddyRide.",
-      "check": "Minimum 4 years Canadian food supply chain, food banking, agriculture, food processing or account management. Confirm equivalent experience and full-time against PhD before applying.",
+      "check": "Skipped 2 Jan 2027, focus CSA Group. Nothing submitted.",
+      "initiative": "Personal",
+      "owner": "Muse lead, Raphael approval"
+    },
+    {
+      "id": "pomerleau-sustainability-analyst",
+      "title": "Analyst, Sustainability and Strategic Initiatives",
+      "org": "Pomerleau",
+      "location": "Montreal, Quebec, hybrid",
+      "type": "Full-time, permanent",
+      "salary": "Not stated",
+      "deadline": "No deadline stated, posted 16 Dec 2026",
+      "deadlineSort": "9999-12-31",
+      "status": "shortlisted",
+      "fit": "Strong sustainability data fit, Montreal",
+      "effort": "Resume and cover letter",
+      "category": "ESG, sustainability data and strategic initiatives",
+      "url": "https://jobs.pomerleau.ca/en_US/Jobs/JobDetail/7741/4468",
+      "why": "ESG performance indicators for GHG emissions, waste and incidents, Power BI dashboards and digital tools, plus decarbonization and life cycle assessment market work. Matches sustainability assessment and industrial engineering research, BuddyRide dashboard and operations building, and McGill Alternative Protein Project leadership, in Montreal.",
+      "check": "Added 2 Jan 2027 at Raphael request, nothing submitted. Confirm 2 to 5 years business analysis, digital transformation, ESG, strategy or consulting, hands-on Excel and Power BI, PowerPoint and Copilot, construction, ESG frameworks or ISO 14001 asset, French level for Montreal hybrid role, work authorization, and full-time timing against PhD. Salary and closing date not stated. Application link supplied: https://jobs.pomerleau.ca/en_US/Jobs/ApplicationMethods?jobId=4468",
       "initiative": "Personal",
       "owner": "Muse lead, Raphael approval"
     },
